@@ -24,7 +24,7 @@ public class StudentController {
     public ResponseEntity<Student> getStudentById(
             @PathVariable int id) {
 
-        return studentRepository.findById(id)
+        return studentRepository.findById((long) id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -42,11 +42,11 @@ public class StudentController {
     public ResponseEntity<Void> deleteStudent(
             @PathVariable int id) {
 
-        if (!studentRepository.existsById(id)) {
+        if (!studentRepository.existsById((long) id)) {
             return ResponseEntity.notFound().build();
         }
 
-        studentRepository.deleteById(id);
+        studentRepository.deleteById((long) id);
 
         return ResponseEntity.noContent().build();
     }
